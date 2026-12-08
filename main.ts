@@ -3,8 +3,10 @@ import { join } from "node:path";
 
 // One system-prompt line for AI coding agents (max 200 chars):
 // it closes the broken verification loop — no "done" without real test evidence.
+// Revised: lead with the ban ("Never declare...") so the rule reads as an
+// instruction, and demand the test result be pasted, not just run.
 const entry =
-  "Before declaring any task done, run the project's own tests and quote the failing output verbatim if they fail; never claim success from code you only read.";
+  "Never declare a task done until you have run the project's own tests and pasted their result; if they fail, quote the failing output instead of claiming success.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
